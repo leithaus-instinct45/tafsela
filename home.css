@@ -96,3 +96,12 @@ section.s{padding:44px 0;}
 .sticky .btn{width:100%;}
 @media (min-width:900px){.sticky{display:none;}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}.btn{transition:none;}}
+
+/* after cards CTA + belonging */
+.after-cards{margin-top:26px;display:flex;justify-content:center;}
+.belong{text-align:center;}
+.belong .wrap{max-width:760px;}
+.belong h2{margin-top:6px;font-size:30px;}
+.belong .sub{margin:14px auto 0;font-size:17px;max-width:52ch;}
+.thread{display:block;width:120px;height:3px;border-radius:3px;background:var(--coral);margin:26px auto 0;}
+@media (min-width:900px){.belong h2{font-size:44px;}.belong .sub{font-size:19px;}}
