@@ -84,7 +84,7 @@ img{max-width:100%;}
 .qh .q{font-size:17px;font-weight:700;}
 .qh .picked{font-size:14px;font-weight:600;color:var(--sage);overflow:hidden;text-overflow:ellipsis;}
 .chev{flex:0 0 auto;width:9px;height:9px;border-inline-start:2px solid var(--faint);border-bottom:2px solid var(--faint);transform:rotate(-45deg);transition:transform .25s,border-color .25s;}
-.step.open .chev{transform:rotate(45deg);border-color:var(--coral);}
+.step.open .chev{transform:rotate(45deg);border-color:var(--coral-text);}
 .step-body{padding:0 18px 20px;}
 .hint{font-size:14px;color:var(--faint);font-weight:500;margin-bottom:16px;line-height:1.8;}
 .mini{margin-top:12px;font-size:13px;color:var(--faint);font-weight:500;line-height:1.8;}
@@ -95,7 +95,7 @@ img{max-width:100%;}
 /* step nav */
 .nav{margin-top:22px;padding-top:16px;border-top:1px dashed rgba(var(--fg-rgb),.14);display:flex;justify-content:space-between;gap:10px;}
 .nav-b{min-height:46px;padding:10px 22px;border-radius:999px;font-size:15px;font-weight:800;cursor:pointer;border:1.5px solid rgba(var(--fg-rgb),.28);background:transparent;color:var(--fg);}
-.nav-b:hover{border-color:var(--coral);}
+.nav-b:hover{border-color:var(--coral-text);}
 .nav-b.next{border-color:rgba(var(--fg-rgb),.28);color:var(--muted);}
 .nav-b.next.ready{background:var(--coral);border-color:var(--coral);color:var(--on-coral);}
 
@@ -191,7 +191,7 @@ img{max-width:100%;}
 .sz{display:flex;flex-direction:column;gap:4px;align-items:center;background:var(--card);border:1.5px solid var(--card-b);border-radius:14px;padding:9px 6px;}
 .sz span{font-size:13.5px;font-weight:800;color:var(--muted);}
 .sz input{width:100%;min-height:40px;text-align:center;font-size:18px;font-weight:800;color:var(--fg);background:transparent;border:none;outline:none;padding:2px;}
-.sz:focus-within{border-color:var(--coral);}
+.sz:focus-within{border-color:var(--coral-text);}
 .guide{margin-top:14px;border:1.5px solid rgba(var(--fg-rgb),.16);border-radius:16px;padding:0 14px;background:rgba(var(--fg-rgb),.03);}
 .guide summary{cursor:pointer;font-size:14px;font-weight:800;padding:14px 0;list-style:none;}
 .guide summary::-webkit-details-marker{display:none;}

@@ -139,7 +139,7 @@ function done(id){
   if (id==='add')      return addsCount() > 0 || state.noAdds;
   if (id==='tier')     return !!state.tier;
   if (id==='delivery') return !!(state.date && state.gov);
-  if (id==='confirm')  return !!(state.contact.trim() && digits(state.phone).length >= 9);
+  if (id==='confirm')  return !!((state.contact || '').trim() && digits(state.phone).length >= 9);
   return false;
 }
 function filledCount(){ return STAGES.filter(function(s){ return done(s.id); }).length; }
@@ -369,7 +369,7 @@ function missingHTML(){
 function confirmBody(){
   return '<div class="recap">' + recapHTML() + '</div>' + missingHTML()
     + '<div class="contact"><div class="who-fields">'
-    + '<div class="field"><label for="fName">الاسم</label><input id="fName" type="text" autocomplete="name" placeholder="اسمك" value="'+esc(state.contact)+'"></div>'
+    + '<div class="field"><label for="fName">الاسم</label><input id="fName" type="text" autocomplete="name" placeholder="اسمكم" value="'+esc(state.contact)+'"></div>'
     + '<div class="field"><label for="fPhone">رقم الواتساب</label><input id="fPhone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="01xxxxxxxxx" value="'+esc(state.phone)+'"></div>'
     + '</div>'
     + '<button class="btn send" type="button" data-send="1">ابعت الطلب على واتساب</button>'
@@ -702,7 +702,7 @@ function buildMessage(){
   var L = [];
   L.push('طلب جديد من صفحة تفصيلة جراديويشن');
   L.push('');
-  L.push('الاسم: ' + (state.contact.trim() || '—'));
+  L.push('الاسم: ' + ((state.contact || '').trim() || '—'));
   L.push('رقم الواتساب: ' + (state.phone.trim() || '—'));
   L.push('');
   L.push('— الطلب لمين —');
@@ -755,7 +755,7 @@ function send(){
   setMsg('msg', '', false);
   if (!done('who'))   { setMsg('msg err', 'اختار الطلب لمين والعدد الأول.', false); goTo(0); return; }
   if (!state.product) { setMsg('msg err', 'اختار القطعة من خطوة المنتج.', false); goTo(idxOf('product')); return; }
-  if (!state.contact.trim()){ goTo(LAST, 'fName'); setMsg('msg err', 'اكتب اسمك الأول.', false); return; }
+  if (!state.contact.trim()){ goTo(LAST, 'fName'); setMsg('msg err', 'اكتبوا اسمكم الأول.', false); return; }
   if (digits(state.phone).length < 9){ goTo(LAST, 'fPhone'); setMsg('msg err', 'رقم الواتساب مش كامل — اكتبه بالكود زي 01xxxxxxxxx.', false); return; }
   var url = waUrl();
   var w = window.open(url, '_blank');

@@ -25,6 +25,7 @@
     }
     var url = "https://wa.me/" + WA + "?text=" + encodeURIComponent(msg());
     var w = window.open(url, "_blank");
+    if (w) w.opener = null;
     if (!w) { err.hidden = false; err.innerHTML = 'المتصفح منع الفتح التلقائي. <a href="' + url + '" target="_blank" rel="noopener">دوس هنا لفتح واتساب</a>.'; }
   });
 })();
