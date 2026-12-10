@@ -8,7 +8,6 @@
     var m = document.querySelector('meta[name="theme-color"]');
     if (m) m.setAttribute("content", t === "dark" ? "#191919" : "#FFFAE3");
     document.querySelectorAll("[data-theme-toggle]").forEach(function (b) {
-      b.setAttribute("aria-pressed", t === "dark" ? "true" : "false");
       b.setAttribute("aria-label", t === "dark" ? "التبديل للوضع الفاتح" : "التبديل للوضع الداكن");
       b.textContent = t === "dark" ? "☀" : "☾";
     });

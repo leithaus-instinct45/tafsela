@@ -10,18 +10,21 @@
     return "استفسار سريع من موقع تفصيلة\nالقطعة: " + val("piece") + "\nالعدد التقريبي: " + val("count") +
       "\nاسم الدفعة: " + f.batch.value.trim() + "\n(المصدر: المسار السريع)";
   }
-  f.addEventListener("change", function () { ready = false; rv.hidden = true; go.textContent = "راجع واستفسر على واتساب"; });
-  f.addEventListener("input", function () { ready = false; rv.hidden = true; go.textContent = "راجع واستفسر على واتساب"; });
+  function reset() { ready = false; rv.hidden = true; err.hidden = true; go.textContent = "راجع واستفسر على واتساب"; }
+  f.addEventListener("change", reset);
+  f.addEventListener("input", reset);
   f.addEventListener("submit", function (e) {
     e.preventDefault();
-    if (!val("piece") || !val("count") || !f.batch.value.trim()) { err.hidden = false; return; }
+    if (!val("piece") || !val("count") || !f.batch.value.trim()) { err.textContent = "اختار القطعة والعدد واكتب اسم الدفعة الأول."; err.hidden = false; return; }
     err.hidden = true;
     if (!ready) {
       rvt.textContent = val("piece") + " · " + val("count") + " · " + f.batch.value.trim();
       rv.hidden = false; ready = true; go.textContent = "افتح واتساب وابعت الرسالة";
-      rv.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      rv.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
       return;
     }
-    window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(msg()), "_blank", "noopener");
+    var url = "https://wa.me/" + WA + "?text=" + encodeURIComponent(msg());
+    var w = window.open(url, "_blank");
+    if (!w) { err.hidden = false; err.innerHTML = 'المتصفح منع الفتح التلقائي. <a href="' + url + '" target="_blank" rel="noopener">دوس هنا لفتح واتساب</a>.'; }
   });
 })();
