@@ -286,3 +286,6 @@ footer a{color:var(--muted);}
 .tools{display:flex;align-items:center;gap:8px;}
 
 .brand{color:inherit;text-decoration:none;}
+
+.hero{grid-template-columns:minmax(0,1fr) !important;}
+.hero-text{max-width:720px;}
