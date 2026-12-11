@@ -779,11 +779,20 @@ function send(){
   if (!state.product) { setMsg('msg err', 'اختار القطعة من خطوة المنتج.', false); goTo(idxOf('product')); return; }
   if (!(state.contact || '').trim()){ goTo(LAST, 'fName'); setMsg('msg err', 'اكتبوا اسمكم الأول.', false); return; }
   if (digits(state.phone).length < 9){ goTo(LAST, 'fPhone'); setMsg('msg err', 'رقم الواتساب مش كامل — اكتبه بالكود زي 01xxxxxxxxx.', false); return; }
+  if (!TafselaSubmit.enabled){ openWhatsApp(false); return; }
   setBusy(true);
   setMsg('msg', 'بنحفظ طلبك… استنى ثواني.', false);
   TafselaSubmit.save(orderPayload()).then(function(){
     orderId = null;
     setBusy(false);
+    openWhatsApp(true);
+  }).catch(function(){
+    setBusy(false);
+    setMsg('msg err', 'ماقدرناش نسجل طلبك، ومافتحناش واتساب. اتأكد من النت وجرب تاني. <button type="button" class="btn ghost" data-retry="1">جرب تاني</button>', true);
+  });
+}
+function openWhatsApp(saved){
+  {
     var url = waUrl();
     var w = window.open(url, '_blank');
     peekBody.textContent = buildMessage();
@@ -791,12 +800,10 @@ function send(){
     if (state.designImg) att.push('صورة الديزاين');
     if (state.colorImg) att.push('صورة اللون');
     var tail = att.length ? ' ولا تنسى ترفق في نفس المحادثة: ' + att.join(' و') + '.' : '';
-    if (w) setMsg('msg', 'طلبك اتسجل عندنا. فتحنا واتساب والرسالة جاهزة — دوس إرسال هناك.' + tail, false);
-    else setMsg('msg', 'طلبك اتسجل عندنا. المتصفح منع الفتح التلقائي — <a href="' + esc(url) + '" target="_blank" rel="noopener">دوس هنا لفتح واتساب</a> وابعت الرسالة.' + esc(tail), true);
-  }).catch(function(){
-    setBusy(false);
-    setMsg('msg err', 'ماقدرناش نسجل طلبك، ومافتحناش واتساب. اتأكد من النت وجرب تاني. <button type="button" class="btn ghost" data-retry="1">جرب تاني</button>', true);
-  });
+    var lead = saved ? 'طلبك اتسجل عندنا. ' : '';
+    if (w) setMsg('msg', lead + 'فتحنا واتساب والرسالة جاهزة — دوس إرسال هناك.' + tail, false);
+    else setMsg('msg', lead + 'المتصفح منع الفتح التلقائي. <a href="' + esc(url) + '" target="_blank" rel="noopener">دوس هنا لفتح واتساب</a>.' + esc(tail), true);
+  }
 }
 document.addEventListener('click', function(e){
   if (e.target && e.target.closest && e.target.closest('[data-retry]')) send();

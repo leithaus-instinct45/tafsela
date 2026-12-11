@@ -2,6 +2,11 @@
 (function () {
   var WA = "201129234241", f = document.getElementById("qf");
   var rv = document.getElementById("review"), rvt = document.getElementById("rv"), err = document.getElementById("err"), go = document.getElementById("go");
+  if (TafselaSubmit.enabled) {
+    var sub = document.querySelector(".sub"), note = document.querySelector(".note");
+    if (sub) sub.textContent = "3 خطوات بس، وبعدها بتكمّل معانا على واتساب. بنسجّل استفسارك عندنا الأول، وبعدين بنفتحلك واتساب.";
+    if (note) note.textContent = "الزر ده بيسجّل استفسارك عندنا وبيفتح واتساب برسالة جاهزة. لو التسجيل فشل بنقولك ومابنفتحش واتساب.";
+  }
   var ready = false, sending = false, oid = null;
   var p = new URLSearchParams(location.search).get("p");
   if (p) [].forEach.call(f.querySelectorAll('input[name=piece]'), function (i) { if (i.value === p) i.checked = true; });
@@ -21,6 +26,13 @@
       rvt.textContent = val("piece") + " · " + val("count") + " · " + f.batch.value.trim();
       rv.hidden = false; ready = true; go.textContent = "افتح واتساب وابعت الرسالة";
       rv.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      return;
+    }
+    if (!TafselaSubmit.enabled) {
+      var u0 = "https://wa.me/" + WA + "?text=" + encodeURIComponent(msg());
+      var w0 = window.open(u0, "_blank");
+      if (w0) w0.opener = null;
+      else { err.hidden = false; err.className = "err"; err.innerHTML = 'المتصفح منع الفتح التلقائي. <a href="' + u0 + '" target="_blank" rel="noopener">دوس هنا لفتح واتساب</a>.'; }
       return;
     }
     if (sending) return;

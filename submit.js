@@ -33,5 +33,6 @@
     });
   }
 
-  window.TafselaSubmit = { save: save, newId: newId };
+  // enabled=false while ENDPOINT is empty: pages then fall back to the plain WhatsApp flow (no saving, no claims of saving).
+  window.TafselaSubmit = { save: save, newId: newId, enabled: !!ENDPOINT };
 })();
