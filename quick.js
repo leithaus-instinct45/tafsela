@@ -2,7 +2,7 @@
 (function () {
   var WA = "201129234241", f = document.getElementById("qf");
   var rv = document.getElementById("review"), rvt = document.getElementById("rv"), err = document.getElementById("err"), go = document.getElementById("go");
-  var ready = false;
+  var ready = false, sending = false, oid = null;
   var p = new URLSearchParams(location.search).get("p");
   if (p) [].forEach.call(f.querySelectorAll('input[name=piece]'), function (i) { if (i.value === p) i.checked = true; });
   function val(n) { var c = f.querySelector('input[name=' + n + ']:checked'); return c ? c.value : ""; }
@@ -23,8 +23,25 @@
       rv.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
       return;
     }
-    var url = "https://wa.me/" + WA + "?text=" + encodeURIComponent(msg());
-    var w = window.open(url, "_blank");
-    if (!w) { err.hidden = false; err.innerHTML = 'المتصفح منع الفتح التلقائي. <a href="' + url + '" target="_blank" rel="noopener">دوس هنا لفتح واتساب</a>.'; }
+    if (sending) return;
+    sending = true; go.disabled = true; go.textContent = "بنحفظ طلبك…"; err.hidden = true;
+    if (!oid) oid = TafselaSubmit.newId();
+    TafselaSubmit.save({
+      id: oid, source: "المسار السريع", audience: "", count: val("count"), product: val("piece"), sizes: "",
+      date: "", governorate: "", name: f.batch.value.trim(), phone: "", adds: "", notes: "اسم الدفعة: " + f.batch.value.trim(),
+      message: msg()
+    }).then(function () {
+      oid = null; sending = false; go.disabled = false; go.textContent = "افتح واتساب وابعت الرسالة";
+      var url = "https://wa.me/" + WA + "?text=" + encodeURIComponent(msg());
+      var w = window.open(url, "_blank");
+      err.hidden = false; err.className = "err ok";
+      if (w) err.textContent = "استفسارك اتسجل عندنا. فتحنا واتساب والرسالة جاهزة — دوس إرسال هناك.";
+      else err.innerHTML = 'استفسارك اتسجل عندنا. المتصفح منع الفتح التلقائي — <a href="' + url + '" target="_blank" rel="noopener">دوس هنا لفتح واتساب</a>.';
+    }).catch(function () {
+      sending = false; go.disabled = false; go.textContent = "افتح واتساب وابعت الرسالة";
+      err.hidden = false; err.className = "err";
+      err.innerHTML = 'ماقدرناش نسجل استفسارك، ومافتحناش واتساب. اتأكد من النت وجرب تاني. <button type="button" class="retry" id="retry">جرب تاني</button>';
+      document.getElementById("retry").addEventListener("click", function () { f.requestSubmit ? f.requestSubmit() : go.click(); });
+    });
   });
 })();
